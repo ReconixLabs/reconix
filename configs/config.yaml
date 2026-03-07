@@ -1,0 +1,27 @@
+wordlist: "wordlists/subdomains.txt"
+concurrency: 50
+
+dns:
+  resolvers:
+    - "8.8.8.8"
+    - "1.1.1.1"
+  timeout: 5
+
+port_scan:
+  ports:
+    - 21
+    - 22
+    - 25
+    - 53
+    - 80
+    - 443
+    - 3306
+    - 3389
+    - 8080
+    - 8443
+  timeout: 3
+
+http:
+  timeout: 10
+  user_agents:
+    - "reconix/1.0"

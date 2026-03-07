@@ -1,0 +1,16 @@
+# Binaries
+/reconix
+/reconix-cli
+*.exe
+*.out
+
+# Go build cache
+/dist/
+
+# Go module download cache
+vendor/
+
+# IDE / OS files
+.idea/
+.vscode/
+*.DS_Store
