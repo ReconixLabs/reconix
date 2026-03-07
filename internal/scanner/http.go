@@ -1,4 +1,4 @@
-package modules
+package scanner
 
 // HTTPProbe performs HTTP probing of discovered hosts.
 func HTTPProbe(target string) error {

@@ -1,4 +1,4 @@
-package modules
+package scanner
 
 // DNSResolve handles DNS resolution for the target.
 func DNSResolve(target string) error {

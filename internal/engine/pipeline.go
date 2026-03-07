@@ -1,4 +1,4 @@
-package core
+package engine
 
 // Pipeline represents a sequence of recon modules to execute.
 type Pipeline struct {

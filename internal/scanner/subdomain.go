@@ -1,4 +1,4 @@
-package modules
+package scanner
 
 // SubdomainEnum handles subdomain enumeration logic.
 func SubdomainEnum(target string) error {

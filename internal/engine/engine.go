@@ -1,4 +1,4 @@
-package core
+package engine
 
 // Engine will coordinate the overall reconnaissance workflow.
 type Engine struct {
