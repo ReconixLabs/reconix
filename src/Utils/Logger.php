@@ -1,6 +1,6 @@
 <?php
 
-namespace Grim\Utils;
+namespace Reconix\Utils;
 
 use Monolog\Logger as MonologLogger;
 use Monolog\Handler\StreamHandler;
@@ -17,7 +17,7 @@ class Logger
 
     private function __construct()
     {
-        $this->logFile = dirname(__DIR__, 2) . '/logs/grim.log';
+        $this->logFile = dirname(__DIR__, 2) . '/logs/reconix.log';
         $this->logLevel = $_ENV['LOG_LEVEL'] ?? 'INFO';
         
         $this->initializeLogger();
@@ -39,7 +39,7 @@ class Logger
             mkdir($logDir, 0755, true);
         }
 
-        $this->logger = new MonologLogger('grim_scanner');
+        $this->logger = new MonologLogger('reconix_scanner');
 
         // Add rotating file handler
         $fileHandler = new RotatingFileHandler($this->logFile, 30, Level::Debug);

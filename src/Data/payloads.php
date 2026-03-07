@@ -1,7 +1,7 @@
 <?php
 
 
-namespace Grim\Data;
+namespace Reconix\Data;
 
 /**
  * Vulnerability Testing Payloads

@@ -1,10 +1,10 @@
 <?php
 
-namespace Grim\Command;
+namespace Reconix\Command;
 
-use Grim\Utils\Logger;
-use Grim\Utils\HttpClient;
-use Grim\Utils\DataExporter;
+use Reconix\Utils\Logger;
+use Reconix\Utils\HttpClient;
+use Reconix\Utils\DataExporter;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -59,7 +59,7 @@ class CrawlCommand extends Command
             return Command::FAILURE;
         }
 
-        $io->title('GRIM Web Crawler');
+        $io->title('Reconix Web Crawler');
         $io->text("Target: <info>{$target}</info>");
         $io->text("Threads: <info>" . $input->getOption('threads') . "</info>");
         $io->text("Max Requests: <info>" . $input->getOption('max-requests') . "</info>");
@@ -95,7 +95,7 @@ class CrawlCommand extends Command
             // Export results
             if ($input->getOption('output') || $input->getOption('file')) {
                 $format = $input->getOption('output');
-                $filename = $input->getOption('file') ?: 'grim_crawl_' . date('Y-m-d_H-i-s');
+                $filename = $input->getOption('file') ?: 'reconix_crawl_' . date('Y-m-d_H-i-s');
                 
                 $exportPath = $this->exporter->export($results, $format, $filename);
                 $io->success("Results exported to: {$exportPath}");

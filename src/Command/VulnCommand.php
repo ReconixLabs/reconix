@@ -1,10 +1,10 @@
 <?php
 
-namespace Grim\Command;
+namespace Reconix\Command;
 
-use Grim\Scanner\VulnerabilityScanner;
-use Grim\Utils\Logger;
-use Grim\Utils\DataExporter;
+use Reconix\Scanner\VulnerabilityScanner;
+use Reconix\Utils\Logger;
+use Reconix\Utils\DataExporter;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -57,7 +57,7 @@ class VulnCommand extends Command
             return Command::FAILURE;
         }
 
-        $io->title('GRIM Vulnerability Scanner');
+        $io->title('Reconix Vulnerability Scanner');
         $io->text("Target: <info>{$target}</info>");
         $io->text("Scan Level: <info>" . $input->getOption('level') . "</info>");
         $io->text("Starting vulnerability scan...\n");
@@ -100,7 +100,7 @@ class VulnCommand extends Command
             // Export results
             if ($input->getOption('output') || $input->getOption('file')) {
                 $format = $input->getOption('output');
-                $filename = $input->getOption('file') ?: 'grim_vuln_' . date('Y-m-d_H-i-s');
+                $filename = $input->getOption('file') ?: 'reconix_vuln_' . date('Y-m-d_H-i-s');
                 
                 $exportPath = $this->exporter->export($results, $format, $filename);
                 $io->success("Results exported to: {$exportPath}");

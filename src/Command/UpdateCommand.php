@@ -1,9 +1,9 @@
 <?php
 
-namespace Grim\Command;
+namespace Reconix\Command;
 
-use Grim\Utils\Logger;
-use Grim\Utils\HttpClient;
+use Reconix\Utils\Logger;
+use Reconix\Utils\HttpClient;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -13,12 +13,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class UpdateCommand extends Command
 {
     protected static $defaultName = 'update';
-    protected static $defaultDescription = 'Check for updates and upgrade GRIM Security Scanner';
+    protected static $defaultDescription = 'Check for updates and upgrade Reconix Security Scanner';
 
     private Logger $logger;
     private HttpClient $httpClient;
     private string $currentVersion;
-    private string $updateUrl = 'https://api.github.com/repos/swatv3nub/grim/releases/latest';
+    private string $updateUrl = 'https://api.github.com/repos/reconixlabs/reconix/releases/latest';
 
     public function __construct()
     {
@@ -36,7 +36,7 @@ class UpdateCommand extends Command
             ->addOption('backup', 'b', InputOption::VALUE_NONE, 'Create backup before updating')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would be updated without making changes')
             ->addOption('source', 's', InputOption::VALUE_REQUIRED, 'Custom update source URL')
-            ->setHelp('This command checks for updates and can upgrade GRIM Security Scanner to the latest version.');
+            ->setHelp('This command checks for updates and can upgrade Reconix Security Scanner to the latest version.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -58,7 +58,7 @@ class UpdateCommand extends Command
 
     private function checkForUpdates(SymfonyStyle $io): int
     {
-        $io->title('Checking for GRIM Updates');
+        $io->title('Checking for Reconix Updates');
         $io->text("Current version: <info>{$this->currentVersion}</info>");
         $io->text("Checking for updates...\n");
 
@@ -74,10 +74,10 @@ class UpdateCommand extends Command
 
             if (version_compare($this->currentVersion, $latestVersion, '<')) {
                 $io->success("Update available!");
-                $io->text("You can update by running: <comment>grim update</comment>");
+                $io->text("You can update by running: <comment>reconix update</comment>");
                 return Command::SUCCESS;
             } else {
-                $io->success("You are running the latest version of GRIM Security Scanner!");
+                $io->success("You are running the latest version of Reconix Security Scanner!");
                 return Command::SUCCESS;
             }
 
@@ -89,7 +89,7 @@ class UpdateCommand extends Command
 
     private function performUpdate(SymfonyStyle $io, InputInterface $input): int
     {
-        $io->title('GRIM Security Scanner Update');
+        $io->title('Reconix Security Scanner Update');
         $io->text("Current version: <info>{$this->currentVersion}</info>");
 
         // Check for updates first
@@ -138,7 +138,7 @@ class UpdateCommand extends Command
             $this->installUpdate($latestVersion, $io);
             
             $io->success("Update completed successfully!");
-            $io->text("GRIM Security Scanner has been updated to version {$latestVersion}");
+            $io->text("Reconix Security Scanner has been updated to version {$latestVersion}");
             $io->text("Please restart the application to use the new version.");
             
             return Command::SUCCESS;
@@ -196,13 +196,13 @@ class UpdateCommand extends Command
                 mkdir($backupDir, 0755, true);
             }
             
-            $backupName = 'grim_backup_' . date('Y-m-d_H-i-s');
+            $backupName = 'reconix_backup_' . date('Y-m-d_H-i-s');
             $backupPath = $backupDir . '/' . $backupName;
             
             // Create backup archive
             $zip = new \ZipArchive();
             if ($zip->open($backupPath . '.zip', \ZipArchive::CREATE) === true) {
-                $this->addDirectoryToZip($zip, __DIR__ . '/../../', 'grim');
+                $this->addDirectoryToZip($zip, __DIR__ . '/../../', 'reconix');
                 $zip->close();
                 
                 $io->text("Backup saved to: {$backupPath}.zip");
@@ -244,8 +244,8 @@ class UpdateCommand extends Command
     {
         $io->text("Downloading update package...");
         
-        $downloadUrl = "https://github.com/swatv3nub/grim/releases/download/v{$version}/grim-{$version}.zip";
-        $tempFile = sys_get_temp_dir() . '/grim-update-' . $version . '.zip';
+        $downloadUrl = "https://github.com/reconixlabs/reconix/releases/download/v{$version}/reconix-{$version}.zip";
+        $tempFile = sys_get_temp_dir() . '/reconix-update-' . $version . '.zip';
         
         $response = $this->httpClient->get($downloadUrl);
         if (!$response) {
@@ -263,8 +263,8 @@ class UpdateCommand extends Command
     {
         $io->text("Installing update...");
         
-        $tempFile = sys_get_temp_dir() . '/grim-update-' . $version . '.zip';
-        $extractDir = sys_get_temp_dir() . '/grim-update-' . $version;
+        $tempFile = sys_get_temp_dir() . '/reconix-update-' . $version . '.zip';
+        $extractDir = sys_get_temp_dir() . '/reconix-update-' . $version;
         
         // Extract update package
         $zip = new \ZipArchive();
@@ -278,7 +278,7 @@ class UpdateCommand extends Command
         $zip->close();
         
         // Install files
-        $this->copyDirectory($extractDir . '/grim', __DIR__ . '/../../');
+        $this->copyDirectory($extractDir . '/reconix', __DIR__ . '/../../');
         
         // Clean up
         unlink($tempFile);
@@ -337,7 +337,7 @@ class UpdateCommand extends Command
     {
         try {
             $backupDir = __DIR__ . '/../../backups';
-            $backups = glob($backupDir . '/grim_backup_*.zip');
+            $backups = glob($backupDir . '/reconix_backup_*.zip');
             
             if (empty($backups)) {
                 $io->text("No backup files found.");

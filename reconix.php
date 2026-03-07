@@ -2,11 +2,11 @@
 <?php
 
 /**
- * GRIM Security Scanner v4.0.0
+ * Reconix Security Scanner 
  * Advanced Information Gathering and Vulnerability Scanning Tool
  * 
- * @author Swanit Anuran [MaskedVirus]
- * @license GPL-3.0
+ * @author Reconix Labs
+ * @license Apache License 2.0
  */
 
 // Check if running from CLI
@@ -32,7 +32,7 @@ ini_set('memory_limit', '512M');
 
 try {
     // Initialize the application
-    $app = new \Grim\GrimApplication();
+    $app = new \Reconix\ReconixApplication();
     
     // Run the application
     exit($app->run());
@@ -43,10 +43,10 @@ try {
     echo "\nStack trace:\n" . $e->getTraceAsString() . "\n";
     
     // Log the error if logger is available
-    if (class_exists('\Grim\Utils\Logger')) {
+    if (class_exists('\Reconix\Utils\Logger')) {
         try {
-            $logger = \Grim\Utils\Logger::getInstance();
-            $logger->critical('Fatal error in GRIM application', [
+            $logger = \Reconix\Utils\Logger::getInstance();
+            $logger->critical('Fatal error in Reconix application', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString()
             ]);

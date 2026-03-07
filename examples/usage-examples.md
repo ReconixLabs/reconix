@@ -1,4 +1,4 @@
-# 🚀 GRIM Security Scanner - Complete Usage Examples
+# 🚀 Reconix Security Scanner - Complete Usage Examples
 
 ## 📋 Table of Contents
 - [Quick Start Examples](#-quick-start-examples)
@@ -18,26 +18,26 @@
 
 ### Basic Installation Verification
 ```bash
-# Check if GRIM is working
-php grim.php --version
+# Check if Reconix is working
+php reconix.php --version
 
 # List all available commands
-php grim.php list
+php reconix.php list
 
 # Get help on any command
-php grim.php --help
+php reconix.php --help
 ```
 
 ### First Scan (Safe Target)
 ```bash
 # Test on localhost (safe)
-php grim.php info localhost
+php reconix.php info localhost
 
 # Basic vulnerability scan
-php grim.php vuln http://localhost --level low
+php reconix.php vuln http://localhost --level low
 
 # Simple crawling
-php grim.php crawl http://localhost --max-requests 50
+php reconix.php crawl http://localhost --max-requests 50
 ```
 
 ---
@@ -47,27 +47,27 @@ php grim.php crawl http://localhost --max-requests 50
 ### Basic Domain Reconnaissance
 ```bash
 # Simple domain lookup
-php grim.php info example.com
+php reconix.php info example.com
 
 # With verbose output
-php grim.php info example.com --verbose
+php reconix.php info example.com --verbose
 
 # Custom timeout
-php grim.php info example.com --timeout 60
+php reconix.php info example.com --timeout 60
 
 # Custom user agent
-php grim.php info example.com --user-agent "GRIM Scanner v3.0"
+php reconix.php info example.com --user-agent "Reconix Scanner v3.0"
 ```
 
 ### Advanced Information Gathering
 ```bash
 # Export results to different formats
-php grim.php info example.com --output json --file domain_recon
-php grim.php info example.com --output csv --file domain_recon
-php grim.php info example.com --output html --file domain_recon
+php reconix.php info example.com --output json --file domain_recon
+php reconix.php info example.com --output csv --file domain_recon
+php reconix.php info example.com --output html --file domain_recon
 
 # Combine multiple options
-php grim.php info example.com --verbose --timeout 120 --output html --file comprehensive_recon
+php reconix.php info example.com --verbose --timeout 120 --output html --file comprehensive_recon
 ```
 
 ### What Information Gathering Discovers
@@ -85,31 +85,31 @@ php grim.php info example.com --verbose --timeout 120 --output html --file compr
 ### Basic Vulnerability Scans
 ```bash
 # Standard scan
-php grim.php vuln https://example.com
+php reconix.php vuln https://example.com
 
 # Different scan levels
-php grim.php vuln https://example.com --level low
-php grim.php vuln https://example.com --level medium
-php grim.php vuln https://example.com --level high
-php grim.php vuln https://example.com --level critical
+php reconix.php vuln https://example.com --level low
+php reconix.php vuln https://example.com --level medium
+php reconix.php vuln https://example.com --level high
+php reconix.php vuln https://example.com --level critical
 
 # Custom timeout
-php grim.php vuln https://example.com --timeout 180
+php reconix.php vuln https://example.com --timeout 180
 ```
 
 ### Advanced Vulnerability Scanning
 ```bash
 # Skip SSL verification (for testing)
-php grim.php vuln https://example.com --skip-ssl-verify
+php reconix.php vuln https://example.com --skip-ssl-verify
 
 # Custom user agent
-php grim.php vuln https://example.com --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+php reconix.php vuln https://example.com --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
 
 # Rate limiting
-php grim.php vuln https://example.com --max-requests 5
+php reconix.php vuln https://example.com --max-requests 5
 
 # Export results
-php grim.php vuln https://example.com --output html --file vuln_report
+php reconix.php vuln https://example.com --output html --file vuln_report
 ```
 
 ### Vulnerability Types Tested
@@ -128,31 +128,31 @@ php grim.php vuln https://example.com --output html --file vuln_report
 ### Basic Crawling
 ```bash
 # Simple crawl
-php grim.php crawl https://example.com
+php reconix.php crawl https://example.com
 
 # Custom thread count
-php grim.php crawl https://example.com --threads 20
+php reconix.php crawl https://example.com --threads 20
 
 # Maximum requests limit
-php grim.php crawl https://example.com --max-requests 1000
+php reconix.php crawl https://example.com --max-requests 1000
 
 # Delay between requests
-php grim.php crawl https://example.com --delay 200
+php reconix.php crawl https://example.com --delay 200
 ```
 
 ### Advanced Crawling
 ```bash
 # Aggressive crawling
-php grim.php crawl https://example.com --threads 50 --max-requests 5000 --delay 50
+php reconix.php crawl https://example.com --threads 50 --max-requests 5000 --delay 50
 
 # Skip SSL verification
-php grim.php crawl https://example.com --skip-ssl-verify
+php reconix.php crawl https://example.com --skip-ssl-verify
 
 # Custom timeout
-php grim.php crawl https://example.com --timeout 60
+php reconix.php crawl https://example.com --timeout 60
 
 # Export results
-php grim.php crawl https://example.com --output json --file crawl_results
+php reconix.php crawl https://example.com --output json --file crawl_results
 ```
 
 ### What Crawling Discovers
@@ -170,38 +170,38 @@ php grim.php crawl https://example.com --output json --file crawl_results
 ### Viewing Configuration
 ```bash
 # Show current configuration
-php grim.php config
+php reconix.php config
 
 # List all configuration options
-php grim.php config --list
+php reconix.php config --list
 
 # Get specific configuration value
-php grim.php config --get scanner.timeout
+php reconix.php config --get scanner.timeout
 ```
 
 ### Modifying Configuration
 ```bash
 # Set configuration values
-php grim.php config --set scanner.timeout=60
-php grim.php config --set scanner.max_concurrent_scans=10
-php grim.php config --set scanner.user_agent="GRIM Scanner v3.0"
+php reconix.php config --set scanner.timeout=60
+php reconix.php config --set scanner.max_concurrent_scans=10
+php reconix.php config --set scanner.user_agent="Reconix Scanner v3.0"
 
 # Reset to defaults
-php grim.php config --reset
+php reconix.php config --reset
 ```
 
 ### Configuration Management
 ```bash
 # Export configuration
-php grim.php config --export json
-php grim.php config --export yaml
-php grim.php config --export ini
+php reconix.php config --export json
+php reconix.php config --export yaml
+php reconix.php config --export ini
 
 # Import configuration
-php grim.php config --import my_config.json
+php reconix.php config --import my_config.json
 
 # Validate configuration
-php grim.php config --validate
+php reconix.php config --validate
 ```
 
 ---
@@ -211,25 +211,25 @@ php grim.php config --validate
 ### Checking for Updates
 ```bash
 # Check for available updates
-php grim.php update --check
+php reconix.php update --check
 
 # Check with verbose output
-php grim.php update --check --verbose
+php reconix.php update --check --verbose
 ```
 
 ### Performing Updates
 ```bash
 # Update with backup
-php grim.php update --backup
+php reconix.php update --backup
 
 # Force update (even if same version)
-php grim.php update --force
+php reconix.php update --force
 
 # Dry run (see what would be updated)
-php grim.php update --dry-run
+php reconix.php update --dry-run
 
 # Custom update source
-php grim.php update --source https://custom-update-server.com
+php reconix.php update --source https://custom-update-server.com
 ```
 
 ---
@@ -239,25 +239,25 @@ php grim.php update --source https://custom-update-server.com
 ### Comprehensive Security Assessment
 ```bash
 # Run everything at once
-php grim.php scan https://example.com --full
+php reconix.php scan https://example.com --full
 
 # Full scan with custom settings
-php grim.php scan https://example.com --full --level high --timeout 300
+php reconix.php scan https://example.com --full --level high --timeout 300
 
 # Export full scan results
-php grim.php scan https://example.com --full --output html --file full_security_report
+php reconix.php scan https://example.com --full --output html --file full_security_report
 ```
 
 ### Selective Scanning
 ```bash
 # Information gathering only
-php grim.php scan https://example.com --info-only
+php reconix.php scan https://example.com --info-only
 
 # Vulnerability scanning only
-php grim.php scan https://example.com --vuln-only
+php reconix.php scan https://example.com --vuln-only
 
 # Crawling only
-php grim.php scan https://example.com --crawl-only
+php reconix.php scan https://example.com --crawl-only
 ```
 
 ---
@@ -267,40 +267,40 @@ php grim.php scan https://example.com --crawl-only
 ### Professional Penetration Testing Workflow
 ```bash
 # Phase 1: Reconnaissance
-php grim.php info target.com --verbose --output json --file phase1_recon
+php reconix.php info target.com --verbose --output json --file phase1_recon
 
 # Phase 2: Vulnerability Assessment
-php grim.php vuln https://target.com --level high --timeout 300 --output json --file phase2_vuln
+php reconix.php vuln https://target.com --level high --timeout 300 --output json --file phase2_vuln
 
 # Phase 3: Deep Crawling
-php grim.php crawl https://target.com --threads 100 --max-requests 10000 --delay 100 --output json --file phase3_crawl
+php reconix.php crawl https://target.com --threads 100 --max-requests 10000 --delay 100 --output json --file phase3_crawl
 
 # Phase 4: Comprehensive Report
-php grim.php scan https://target.com --full --output html --file final_penetration_test_report
+php reconix.php scan https://target.com --full --output html --file final_penetration_test_report
 ```
 
 ### Continuous Security Monitoring
 ```bash
 # Daily quick scan
-php grim.php info target.com --output json --file daily_$(date +%Y%m%d)
+php reconix.php info target.com --output json --file daily_$(date +%Y%m%d)
 
 # Weekly vulnerability scan
-php grim.php vuln https://target.com --level medium --output json --file weekly_vuln_$(date +%Y%m%d)
+php reconix.php vuln https://target.com --level medium --output json --file weekly_vuln_$(date +%Y%m%d)
 
 # Monthly comprehensive scan
-php grim.php scan https://target.com --full --output html --file monthly_full_$(date +%Y%m%d)
+php reconix.php scan https://target.com --full --output html --file monthly_full_$(date +%Y%m%d)
 ```
 
 ### API Security Testing
 ```bash
 # Test API endpoints for vulnerabilities
-php grim.php vuln https://api.example.com --level high --timeout 180
+php reconix.php vuln https://api.example.com --level high --timeout 180
 
 # Crawl API documentation
-php grim.php crawl https://api.example.com --max-requests 500
+php reconix.php crawl https://api.example.com --max-requests 500
 
 # Information gathering on API domain
-php grim.php info api.example.com --verbose
+php reconix.php info api.example.com --verbose
 ```
 
 ---
@@ -309,7 +309,7 @@ php grim.php info api.example.com --verbose
 
 ### Information Gathering Output
 ```bash
-php grim.php info example.com --output json --file sample_output
+php reconix.php info example.com --output json --file sample_output
 ```
 
 **Sample Output:**
@@ -342,7 +342,7 @@ php grim.php info example.com --output json --file sample_output
 
 ### Vulnerability Scan Output
 ```bash
-php grim.php vuln https://example.com --output html --file vuln_sample
+php reconix.php vuln https://example.com --output html --file vuln_sample
 ```
 
 **Sample Output:**
@@ -350,7 +350,7 @@ php grim.php vuln https://example.com --output html --file vuln_sample
 <!DOCTYPE html>
 <html>
 <head>
-    <title>GRIM Vulnerability Scan Results</title>
+    <title>Reconix Vulnerability Scan Results</title>
     <style>
         .critical { color: red; font-weight: bold; }
         .high { color: red; }
@@ -385,7 +385,7 @@ php grim.php vuln https://example.com --output html --file vuln_sample
 
 ### Crawl Results Output
 ```bash
-php grim.php crawl https://example.com --output csv --file crawl_sample
+php reconix.php crawl https://example.com --output csv --file crawl_sample
 ```
 
 **Sample CSV Output:**
@@ -438,10 +438,10 @@ chmod 644 .env
 #### 4. Network/SSL Issues
 ```bash
 # Skip SSL verification for testing
-php grim.php vuln https://example.com --skip-ssl-verify
+php reconix.php vuln https://example.com --skip-ssl-verify
 
 # Use custom timeout for slow connections
-php grim.php info example.com --timeout 120
+php reconix.php info example.com --timeout 120
 
 # Check firewall settings
 # Ensure ports 80, 443, 53 are accessible
@@ -450,7 +450,7 @@ php grim.php info example.com --timeout 120
 #### 5. Memory Issues
 ```bash
 # Increase PHP memory limit
-php -d memory_limit=1G grim.php info example.com
+php -d memory_limit=1G reconix.php info example.com
 
 # Or modify php.ini
 # memory_limit = 1G
@@ -463,40 +463,40 @@ php -d memory_limit=1G grim.php info example.com
 ### Scenario 1: E-commerce Security Audit
 ```bash
 # 1. Initial reconnaissance
-php grim.php info shop.example.com --verbose --output json --file ecommerce_recon
+php reconix.php info shop.example.com --verbose --output json --file ecommerce_recon
 
 # 2. Vulnerability assessment
-php grim.php vuln https://shop.example.com --level high --timeout 300 --output json --file ecommerce_vuln
+php reconix.php vuln https://shop.example.com --level high --timeout 300 --output json --file ecommerce_vuln
 
 # 3. Admin panel discovery
-php grim.php crawl https://shop.example.com --max-requests 2000 --output json --file ecommerce_crawl
+php reconix.php crawl https://shop.example.com --max-requests 2000 --output json --file ecommerce_crawl
 
 # 4. Generate report
-php grim.php scan https://shop.example.com --full --output html --file ecommerce_security_audit
+php reconix.php scan https://shop.example.com --full --output html --file ecommerce_security_audit
 ```
 
 ### Scenario 2: API Security Testing
 ```bash
 # 1. API endpoint discovery
-php grim.php info api.example.com --verbose --output json --file api_recon
+php reconix.php info api.example.com --verbose --output json --file api_recon
 
 # 2. API vulnerability testing
-php grim.php vuln https://api.example.com --level critical --timeout 180 --output json --file api_vuln
+php reconix.php vuln https://api.example.com --level critical --timeout 180 --output json --file api_vuln
 
 # 3. API documentation crawling
-php grim.php crawl https://api.example.com --max-requests 1000 --output json --file api_crawl
+php reconix.php crawl https://api.example.com --max-requests 1000 --output json --file api_crawl
 ```
 
 ### Scenario 3: WordPress Security Assessment
 ```bash
 # 1. WordPress site reconnaissance
-php grim.php info blog.example.com --verbose --output json --file wordpress_recon
+php reconix.php info blog.example.com --verbose --output json --file wordpress_recon
 
 # 2. WordPress-specific vulnerabilities
-php grim.php vuln https://blog.example.com --level high --timeout 240 --output json --file wordpress_vuln
+php reconix.php vuln https://blog.example.com --level high --timeout 240 --output json --file wordpress_vuln
 
 # 3. WordPress file discovery
-php grim.php crawl https://blog.example.com --max-requests 3000 --output json --file wordpress_crawl
+php reconix.php crawl https://blog.example.com --max-requests 3000 --output json --file wordpress_crawl
 ```
 
 ---
@@ -529,10 +529,10 @@ php grim.php crawl https://blog.example.com --max-requests 3000 --output json --
 
 - [ ] Install PHP 8.0+ with required extensions
 - [ ] Install Composer
-- [ ] Clone GRIM repository
+- [ ] Clone Reconix repository
 - [ ] Run `composer install`
 - [ ] Copy `env.example` to `.env`
-- [ ] Test with `php grim.php --version`
+- [ ] Test with `php reconix.php --version`
 - [ ] Run first scan on localhost
 - [ ] Try information gathering on a test domain
 - [ ] Run vulnerability scan on your own test site
@@ -551,6 +551,6 @@ php grim.php crawl https://blog.example.com --max-requests 3000 --output json --
 
 ---
 
-**Remember: With great power comes great responsibility! Use GRIM ethically and legally.** 🛡️
+**Remember: With great power comes great responsibility! Use Reconix ethically and legally.** 🛡️
 
 *Happy Security Scanning! 🚀*

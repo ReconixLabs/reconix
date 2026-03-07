@@ -1,6 +1,6 @@
 @echo off
-REM GRIM Security Scanner v4.0.0 Installation Script for Windows
-REM This script will help you install and configure GRIM on Windows
+REM Reconix Security Scanner Installation Script for Windows
+REM This script will help you install and configure Reconix on Windows
 
 setlocal enabledelayedexpansion
 
@@ -179,25 +179,25 @@ REM Function to display completion message
 :display_completion
 echo.
 echo %GREEN%========================================%NC%
-echo %GREEN%  GRIM Security Scanner v4.0.0%NC%
+echo %GREEN%  Reconix Security Scanner%NC%
 echo %GREEN%  Installation Completed!%NC%
 echo %GREEN%========================================%NC%
 echo.
 echo %BLUE%Next steps:%NC%
 echo 1. Edit .env file with your API keys
-echo 2. Run: php grim-new.php --help
-echo 3. Start scanning: php grim-new.php scan --target example.com
+echo 2. Run: php reconix-new.php --help
+echo 3. Start scanning: php reconix-new.php scan --target example.com
 echo.
 echo %BLUE%Documentation:%NC%
 echo README-NEW.md - Complete documentation
-echo https://github.com/swatv3nub/grim
+echo https://github.com/reconixlabs/reconix
 echo.
 exit /b 0
 
 REM Main installation function
 :main
 echo %BLUE%========================================%NC%
-echo %BLUE%  GRIM Security Scanner v4.0.0%NC%
+echo %BLUE%  Reconix Security Scanner%NC%
 echo %BLUE%  Installation Script for Windows%NC%
 echo %BLUE%========================================%NC%
 echo.

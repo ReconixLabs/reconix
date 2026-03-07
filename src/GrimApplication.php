@@ -1,18 +1,18 @@
 <?php
 
-namespace Grim;
+namespace Reconix;
 
-use Grim\Scanner\VulnerabilityScanner;
-use Grim\Scanner\InformationGatheringScanner;
-use Grim\Utils\Logger;
-use Grim\Utils\HttpClient;
-use Grim\Config\ConfigManager;
+use Reconix\Scanner\VulnerabilityScanner;
+use Reconix\Scanner\InformationGatheringScanner;
+use Reconix\Utils\Logger;
+use Reconix\Utils\HttpClient;
+use Reconix\Config\ConfigManager;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
-class GrimApplication extends Application
+class ReconixApplication extends Application
 {
     private ConfigManager $config;
     private Logger $logger;
@@ -21,7 +21,7 @@ class GrimApplication extends Application
 
     public function __construct()
     {
-        parent::__construct('GRIM Security Scanner', '3.0.0');
+        parent::__construct('Reconix Security Scanner', '3.0.0');
         $this->config = ConfigManager::getInstance();
         $this->logger = Logger::getInstance();
         $this->httpClient = new HttpClient();
@@ -38,7 +38,7 @@ class GrimApplication extends Application
 
     public function run(?InputInterface $input = null, ?OutputInterface $output = null): int
     {
-        $this->logger->info("GRIM Security Scanner started", ['version' => '3.0.0']);
+        $this->logger->info("Reconix Security Scanner started", ['version' => '3.0.0']);
         
         // Check system requirements
         if (!$this->checkSystemRequirements()) {
@@ -102,7 +102,7 @@ class GrimApplication extends Application
          \__.       \/^\/       .__/                         |
           V| \                 / |V                          v
            | |T~\___!___!___/~T| |           
-           | |`IIII_I_I_I_IIII'| |           Advanced Security Scanner v4.0.0
+           | |`IIII_I_I_I_IIII'| |           Advanced Security Scanner 
            |  \,III I I I III,/  |           
             \   `~~~~~~~~~~'    /            
               \   .       .   /              
@@ -232,7 +232,7 @@ class GrimApplication extends Application
             throw new \RuntimeException("No scan results to export");
         }
 
-        $filename = $filename ?: 'grim_scan_' . date('Y-m-d_H-i-s');
+        $filename = $filename ?: 'reconix_scan_' . date('Y-m-d_H-i-s');
         $resultsDir = $this->config->get('scanner.results_dir', 'results/');
         
         if (!is_dir($resultsDir)) {
@@ -288,7 +288,7 @@ class GrimApplication extends Application
     private function convertToHtml(array $data): string
     {
         $html = "<!DOCTYPE html>\n<html>\n<head>\n";
-        $html .= "<title>GRIM Scan Results</title>\n";
+        $html .= "<title>Reconix Scan Results</title>\n";
         $html .= "<style>\n";
         $html .= "body { font-family: Arial, sans-serif; margin: 20px; }\n";
         $html .= ".vulnerability { color: red; }\n";
@@ -296,7 +296,7 @@ class GrimApplication extends Application
         $html .= ".info { color: blue; }\n";
         $html .= ".section { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }\n";
         $html .= "</style>\n</head>\n<body>\n";
-        $html .= "<h1>GRIM Security Scanner Results</h1>\n";
+        $html .= "<h1>Reconix Security Scanner Results</h1>\n";
         $html .= "<div class='section'>\n";
         $html .= "<h2>Scan Summary</h2>\n";
         $html .= "<p><strong>Target:</strong> " . htmlspecialchars($data['target']) . "</p>\n";

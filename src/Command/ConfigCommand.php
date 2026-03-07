@@ -1,9 +1,9 @@
 <?php
 
-namespace Grim\Command;
+namespace Reconix\Command;
 
-use Grim\Config\ConfigManager;
-use Grim\Utils\Logger;
+use Reconix\Config\ConfigManager;
+use Reconix\Utils\Logger;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -13,7 +13,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 class ConfigCommand extends Command
 {
     protected static $defaultName = 'config';
-    protected static $defaultDescription = 'Manage GRIM configuration settings';
+    protected static $defaultDescription = 'Manage Reconix configuration settings';
 
     private Logger $logger;
     private ConfigManager $config;
@@ -35,7 +35,7 @@ class ConfigCommand extends Command
             ->addOption('export', 'e', InputOption::VALUE_REQUIRED, 'Export configuration to file (json, yaml, ini)')
             ->addOption('import', 'i', InputOption::VALUE_REQUIRED, 'Import configuration from file')
             ->addOption('validate', null, InputOption::VALUE_NONE, 'Validate current configuration')
-            ->setHelp('This command allows you to view, modify, and manage GRIM configuration settings.');
+            ->setHelp('This command allows you to view, modify, and manage Reconix configuration settings.');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -70,7 +70,7 @@ class ConfigCommand extends Command
 
     private function listConfig(SymfonyStyle $io): int
     {
-        $io->title('GRIM Configuration Options');
+        $io->title('Reconix Configuration Options');
         
         $config = $this->config->getAll();
         
@@ -153,7 +153,7 @@ class ConfigCommand extends Command
     private function exportConfig(SymfonyStyle $io, string $format): int
     {
         $config = $this->config->getAll();
-        $filename = 'grim_config_' . date('Y-m-d_H-i-s');
+        $filename = 'reconix_config_' . date('Y-m-d_H-i-s');
         
         switch (strtolower($format)) {
             case 'json':
@@ -273,7 +273,7 @@ class ConfigCommand extends Command
 
     private function showCurrentConfig(SymfonyStyle $io): int
     {
-        $io->title('Current GRIM Configuration');
+        $io->title('Current Reconix Configuration');
         
         $config = $this->config->getAll();
         

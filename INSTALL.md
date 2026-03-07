@@ -1,4 +1,4 @@
-# GRIM Security Scanner Installation Guide
+# Reconix Security Scanner Installation Guide
 
 ## Prerequisites
 
@@ -16,8 +16,8 @@
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/swatv3nub/grim.git
-cd grim
+git clone https://github.com/reconixlabs/reconix.git
+cd reconix
 ```
 
 ### 2. Install Dependencies
@@ -39,11 +39,11 @@ cp env.example .env
 ### 4. Verify Installation
 
 ```bash
-# Check if GRIM is working
-php grim.php --version
+# Check if Reconix is working
+php reconix.php --version
 
 # List available commands
-php grim.php list
+php reconix.php list
 ```
 
 ## Quick Start
@@ -52,50 +52,50 @@ php grim.php list
 
 ```bash
 # Basic information gathering
-php grim.php info example.com
+php reconix.php info example.com
 
 # With custom output format
-php grim.php info example.com --output html --file results
+php reconix.php info example.com --output html --file results
 ```
 
 ### Vulnerability Scanning
 
 ```bash
 # Basic vulnerability scan
-php grim.php vuln https://example.com
+php reconix.php vuln https://example.com
 
 # High-level scan with custom timeout
-php grim.php vuln https://example.com --level high --timeout 60
+php reconix.php vuln https://example.com --level high --timeout 60
 ```
 
 ### Web Crawling
 
 ```bash
 # Crawl for common files and directories
-php grim.php crawl https://example.com
+php reconix.php crawl https://example.com
 
 # With custom settings
-php grim.php crawl https://example.com --threads 20 --max-requests 500
+php reconix.php crawl https://example.com --threads 20 --max-requests 500
 ```
 
 ### Configuration Management
 
 ```bash
 # View current configuration
-php grim.php config
+php reconix.php config
 
 # Set configuration value
-php grim.php config --set scanner.timeout=60
+php reconix.php config --set scanner.timeout=60
 
 # Export configuration
-php grim.php config --export json
+php reconix.php config --export json
 ```
 
 ### Full Scan
 
 ```bash
 # Run comprehensive scan
-php grim.php scan https://example.com --full
+php reconix.php scan https://example.com --full
 ```
 
 ## Troubleshooting

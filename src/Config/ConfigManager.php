@@ -1,6 +1,6 @@
 <?php
 
-namespace Grim\Config;
+namespace Reconix\Config;
 
 use Symfony\Component\Yaml\Yaml;
 use Dotenv\Dotenv;
@@ -71,7 +71,7 @@ class ConfigManager
             ],
             'logging' => [
                 'level' => $_ENV['LOG_LEVEL'] ?? 'INFO',
-                'file' => $_ENV['LOG_FILE'] ?? 'logs/grim.log'
+                'file' => $_ENV['LOG_FILE'] ?? 'logs/reconix.log'
             ],
             'apis' => [
                 'viewdns' => [

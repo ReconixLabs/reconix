@@ -1,10 +1,10 @@
 <?php
 
-namespace Grim\Scanner;
+namespace Reconix\Scanner;
 
-use Grim\Utils\Logger;
-use Grim\Utils\HttpClient;
-use Grim\Config\ConfigManager;
+use Reconix\Utils\Logger;
+use Reconix\Utils\HttpClient;
+use Reconix\Config\ConfigManager;
 
 abstract class Scanner
 {

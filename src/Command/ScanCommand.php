@@ -1,14 +1,14 @@
 <?php
 
-namespace Grim\Command;
+namespace Reconix\Command;
 
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use Grim\GrimApplication;
-use Grim\Utils\Logger;
+use Reconix\ReconixApplication;
+use Reconix\Utils\Logger;
 
 class ScanCommand extends Command
 {
@@ -48,7 +48,7 @@ class ScanCommand extends Command
         // Normalize target URL
         $target = $this->normalizeTarget($target);
 
-        $io->title('GRIM Security Scanner - Full Scan');
+        $io->title('Reconix Security Scanner - Full Scan');
         $io->text("Target: <info>{$target}</info>");
         $io->text("Starting scan at: " . date('Y-m-d H:i:s'));
 
@@ -82,7 +82,7 @@ class ScanCommand extends Command
 
         try {
             // Initialize application
-            $app = new GrimApplication();
+            $app = new ReconixApplication();
             
             // Run the scan
             $io->section('Running Scan');

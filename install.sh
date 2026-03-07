@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# GRIM Security Scanner v4.0.0 Installation Script
-# This script will help you install and configure GRIM
+# Reconix Security Scanner  Installation Script
+# This script will help you install and configure Reconix
 
 set -e
 
@@ -186,25 +186,25 @@ run_tests() {
 display_completion() {
     echo ""
     echo -e "${GREEN}========================================${NC}"
-    echo -e "${GREEN}  GRIM Security Scanner v4.0.0${NC}"
+    echo -e "${GREEN}  Reconix Security Scanner ${NC}"
     echo -e "${GREEN}  Installation Completed!${NC}"
     echo -e "${GREEN}========================================${NC}"
     echo ""
     echo -e "${BLUE}Next steps:${NC}"
     echo "1. Edit .env file with your API keys"
-    echo "2. Run: php grim-new.php --help"
-    echo "3. Start scanning: php grim-new.php scan --target example.com"
+    echo "2. Run: php reconix-new.php --help"
+    echo "3. Start scanning: php reconix-new.php scan --target example.com"
     echo ""
     echo -e "${BLUE}Documentation:${NC}"
     echo "README-NEW.md - Complete documentation"
-    echo "https://github.com/swatv3nub/grim"
+    echo "https://github.com/reconixlabs/reconix"
     echo ""
 }
 
 # Main installation function
 main() {
     echo -e "${BLUE}========================================${NC}"
-    echo -e "${BLUE}  GRIM Security Scanner v4.0.0${NC}"
+    echo -e "${BLUE}  Reconix Security Scanner ${NC}"
     echo -e "${BLUE}  Installation Script${NC}"
     echo -e "${BLUE}========================================${NC}"
     echo ""

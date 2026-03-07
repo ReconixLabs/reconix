@@ -1,11 +1,11 @@
 {
-    "name": "grim/security-scanner",
+    "name": "reconix/security-scanner",
     "description": "Advanced Information Gathering and Vulnerability Scanning Tool",
     "type": "project",
     "license": "GPL-3.0",
     "authors": [
         {
-            "name": "Swanit Anuran [MaskedVirus]",
+            "name": "Reconix Labs",
             "email": "maskedvirus@owo.family"
         }
     ],
@@ -28,12 +28,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Grim\\": "src/"
+            "Reconix\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Grim\\Tests\\": "tests/"
+            "Reconix\\Tests\\": "tests/"
         }
     },
     "scripts": {

@@ -1,6 +1,6 @@
-# 📚 GRIM Security Scanner Examples
+# 📚 Reconix Security Scanner Examples
 
-This directory contains comprehensive examples and usage patterns for GRIM Security Scanner.
+This directory contains comprehensive examples and usage patterns for Reconix Security Scanner.
 
 ## 📁 Files
 
@@ -55,7 +55,7 @@ This directory contains comprehensive examples and usage patterns for GRIM Secur
 
 - Check the main project `README.md`
 - Review the `INSTALL.md` installation guide
-- Run `php grim.php --help` for command options
+- Run `php reconix.php --help` for command options
 - Create GitHub issues for specific problems
 
 ---

@@ -1,12 +1,12 @@
 <?php
 
-namespace Grim\Utils;
+namespace Reconix\Utils;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Exception\TimeoutException;
-use Grim\Config\ConfigManager;
+use Reconix\Config\ConfigManager;
 
 class HttpClient
 {

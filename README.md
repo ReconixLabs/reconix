@@ -1,12 +1,12 @@
-# GRIM Security Scanner v4.0.0
+# Reconix Security Scanner 
 
 🔒 **Advanced Information Gathering and Vulnerability Scanning Tool**
 
 [![PHP Version](https://img.shields.io/badge/PHP-8.0+-blue.svg)](https://php.net)
 [![License](https://img.shields.io/badge/License-GPL--3.0-green.svg)](https://opensource.org/licenses/GPL-3.0)
-[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)](https://github.com/swatv3nub/Grim)
+[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)](https://github.com/reconixlabs/Reconix)
 
-## 🚀 What's New in v4.0.0
+## 🚀 What's New in 
 
 - **Modern PHP Architecture**: Complete rewrite using PHP 8.0+ features
 - **Object-Oriented Design**: Clean, maintainable code with proper separation of concerns
@@ -66,8 +66,8 @@
 ### Quick Install
 ```bash
 # Clone the repository
-git clone https://github.com/swatv3nub/grim.git
-cd grim
+git clone https://github.com/reconixlabs/reconix.git
+cd reconix
 
 # Install dependencies
 composer install
@@ -120,7 +120,7 @@ EXPORT_FORMATS=json,csv,html
 
 # Logging
 LOG_LEVEL=INFO
-LOG_FILE=logs/grim.log
+LOG_FILE=logs/reconix.log
 ```
 
 ### API Keys
@@ -134,10 +134,10 @@ LOG_FILE=logs/grim.log
 ### Basic Scan
 ```bash
 # Run a full scan
-php grim-new.php scan --target example.com
+php reconix-new.php scan --target example.com
 
 # Run with custom options
-php grim-new.php scan \
+php reconix-new.php scan \
   --target example.com \
   --export html \
   --output my_scan \
@@ -147,31 +147,31 @@ php grim-new.php scan \
 ### Scan Options
 ```bash
 # Disable specific scanners
-php grim-new.php scan --target example.com --no-vuln --no-crawl
+php reconix-new.php scan --target example.com --no-vuln --no-crawl
 
 # Custom timeout and delay
-php grim-new.php scan --target example.com --timeout 60 --delay 2
+php reconix-new.php scan --target example.com --timeout 60 --delay 2
 
 # Export to multiple formats
-php grim-new.php scan --target example.com --export all
+php reconix-new.php scan --target example.com --export all
 ```
 
 ### Command Reference
 ```bash
 # Show help
-php grim-new.php --help
+php reconix-new.php --help
 
 # Show scan command help
-php grim-new.php scan --help
+php reconix-new.php scan --help
 
 # List available commands
-php grim-new.php list
+php reconix-new.php list
 ```
 
 ## 📁 Project Structure
 
 ```
-grim/
+reconix/
 ├── src/                          # Source code
 │   ├── Command/                  # CLI commands
 │   ├── Config/                   # Configuration management
@@ -185,7 +185,7 @@ grim/
 ├── vendor/                       # Composer dependencies
 ├── .env                          # Environment configuration
 ├── composer.json                 # Composer configuration
-├── grim-new.php                 # Main entry point
+├── reconix-new.php                 # Main entry point
 └── README.md                     # This file
 ```
 
@@ -225,7 +225,7 @@ Example:
 ```php
 <?php
 
-namespace Grim\Scanner;
+namespace Reconix\Scanner;
 
 class CustomScanner extends Scanner
 {
@@ -293,8 +293,8 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 ```bash
 # Fork and clone the repository
-git clone https://github.com/your-username/grim.git
-cd grim
+git clone https://github.com/your-username/reconix.git
+cd reconix
 
 # Install development dependencies
 composer install --dev
@@ -322,20 +322,20 @@ This tool is designed for **educational purposes** and **authorized security tes
 
 ## 🙏 Acknowledgments
 
-- Original GRIM developers for the foundation
+- Original Reconix developers for the foundation
 - PHP community for excellent libraries
 - Security researchers for vulnerability knowledge
 - Open source contributors
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/swatv3nub/grim/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/swatv3nub/grim/discussions)
-- **Wiki**: [GitHub Wiki](https://github.com/swatv3nub/grim/wiki)
+- **Issues**: [GitHub Issues](https://github.com/reconixlabs/reconix/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/reconixlabs/reconix/discussions)
+- **Wiki**: [GitHub Wiki](https://github.com/reconixlabs/reconix/wiki)
 
 ## 🔄 Changelog
 
-### v4.0.0 (2035-08-22)
+###  (2035-08-22)
 - Complete codebase rewrite
 - Modern PHP 8.0+ architecture
 - Composer integration
@@ -355,6 +355,6 @@ This tool is designed for **educational purposes** and **authorized security tes
 
 ---
 
-**Made with ❤️ by the Swanit Anuran [MaskedVirus]**
+**Made with ❤️ by the Reconix Labs**
 
 *Empowering security professionals with advanced scanning capabilities*
