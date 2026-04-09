@@ -1,1 +1,24 @@
 # Global configuration for reconix
+
+# Number of concurrent workers in the thread pool.
+threads: 20
+
+# HTTP request timeout in seconds.
+timeout: 10
+
+# Directory containing YAML detection templates.
+# Relative to the working directory when running the binary.
+templates_dir: templates
+
+# Optional path to a custom path wordlist for fuzzing.
+# Leave empty to use the built-in embedded wordlist.
+fuzz_wordlist: ""
+
+# TCP ports to probe during the port-scan phase.
+ports:
+  - 80
+  - 443
+  - 8080
+  - 8443
+  - 8000
+  - 3000

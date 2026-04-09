@@ -1,0 +1,155 @@
+id: exposed-env-file
+
+info:
+  name: Exposed .env File
+  description: Detects publicly accessible .env files that may leak credentials and configuration secrets.
+  severity: high
+
+requests:
+  - method: GET
+    path:
+      - /.env
+      - /.env.local
+      - /.env.production
+      - /.env.backup
+      - /.env.old
+      - /.env.bak
+      - /.env.example # may still contain sensitive information
+      - /config/.env
+      - /config/.env.local
+      - /config/.env.production
+      - /config/.env.backup
+      - /config/.env.old
+      - /config/.env.bak
+      - /config/.env.example # may still contain sensitive information
+
+matchers:
+  - type: word
+    words:
+      - APP_KEY=
+      - DB_PASSWORD=
+      - SECRET_KEY=
+      - API_KEY=
+      - JWT_SECRET=
+      - REDIS_PASSWORD=
+      - DATABASE_USERNAME=
+      - DATABASE_PASSWORD=
+      - DATABASE_URL=
+      - AWS_SECRET_ACCESS_KEY=
+      - AWS_ACCESS_KEY_ID=
+      - MAIL_PASSWORD=
+      - MAIL_USERNAME=
+      - MAIL_HOST=
+      - MAIL_PORT=
+      - MAIL_ENCRYPTION=
+      - MAIL_FROM_ADDRESS=
+      - MAIL_FROM_NAME=
+      - MAILGUN_SECRET_KEY=
+      - MAILGUN_DOMAIN=
+      - MAILGUN_ENDPOINT=
+      - MAILGUN_REGION=
+      - OAUTH_CLIENT_ID=
+      - OAUTH_CLIENT_SECRET=
+      - OAUTH_REDIRECT_URI=
+      - STRIPE_SECRET_KEY=
+      - STRIPE_PUBLISHABLE_KEY=
+      - TWILIO_ACCOUNT_SID=
+      - TWILIO_AUTH_TOKEN=
+      - TWILIO_PHONE_NUMBER=
+      - VAPID_PUBLIC_KEY=
+      - VAPID_PRIVATE_KEY=
+      - OPENAI_API_KEY=
+      - GOOGLE_API_KEY=
+      - AZURE_API_KEY=
+      - SLACK_WEBHOOK_URL=
+      - VERCEL_URL=
+      - VERCEL_ENV=
+      - VERCEL_GITHUB_COMMIT_SHA=
+      - VERCEL_GITHUB_REPO=
+      - PERSONAL_ACCESS_TOKEN=
+      - PRIVATE_KEY=
+      - AWS_SECRET_KEY=
+      - AWS_ACCESS_KEY=
+      - GITHUB_TOKEN=
+      - GITHUB_CLIENT_ID=
+      - GITHUB_CLIENT_SECRET=
+      - GITHUB_OAUTH_TOKEN=
+      - HEROKU_API_KEY=
+      - HEROKU_APP_NAME=
+      - HEROKU_DYNO_NAME=
+      - HEROKU_RELEASE_VERSION=
+      - RAILS_MASTER_KEY=
+      - RAILS_ENV=
+      - RAILS_LOG_LEVEL=
+      - RAILS_SERVE_STATIC_FILES=
+      - RAILS_LOG_TO_STDOUT=
+      - RAILS_ENVIRONMENT=
+      - RAILS_DATABASE_URL=
+      - RAILS_SECRET_KEY_BASE=
+      - RAILS_DEVELOPMENT_DATABASE_URL=
+      - RAILS_TEST_DATABASE_URL=
+      - RAILS_PRODUCTION_DATABASE_URL=
+      - RAILS_DEVELOPMENT_SECRET_KEY_BASE=
+      - RAILS_TEST_SECRET_KEY_BASE=
+      - RAILS_PRODUCTION_SECRET_KEY_BASE=
+      - RAILWAY_MASTER_KEY=
+      - RAILWAY_ENV=
+      - RAILWAY_DATABASE_URL=
+      - RAILWAY_SECRET_KEY_BASE=
+      - PAYPAL_CLIENT_ID=
+      - PAYPAL_SECRET_KEY=
+      - PAYU_SECRET_KEY=
+      - PAYU_MERCHANT_ID=
+      - PAYU_MERCHANT_KEY=
+      - PAYU_SALT=
+      - PAYU_DEBUG=
+      - PAYU_TEST_MODE=
+      - PAYU_PRODUCTION_MODE=
+      - PAYU_DEVELOPMENT_MODE=
+      - RAZORPAY_KEY_ID=
+      - RAZORPAY_KEY_SECRET=
+      - RAZORPAY_WEBHOOK_SECRET=
+      - RAZORPAY_PAYMENT_LINK_SECRET=
+      - RAZORPAY_SUBSCRIPTION_SECRET=
+      - RAZORPAY_ORDER_SECRET=
+      - RAZORPAY_CLIENT_ID=
+      - RAZORPAY_CLIENT_SECRET=
+      - RAZORPAY_ENVIRONMENT=
+      - RAZORPAY_MODE=
+      - CNODE_ENV=
+      - CNODE_ENVIRONMENT=
+      - CNODE_SECRET_KEY=
+      - CNODE_DATABASE_URL=
+      - CNODE_API_KEY=
+      - CNODE_CLIENT_ID=
+      - CNODE_CLIENT_SECRET=
+      - CNODE_OAUTH_TOKEN=
+      - CNODE_MASTER_KEY=
+      - CNODE_LOG_LEVEL=
+      - CNODE_SERVE_STATIC_FILES=
+      - CNODE_LOG_TO_STDOUT=
+      - CNODE_ENVIRONMENT_VARIABLES=
+      - CNODE_CONFIG=
+      - CNODE_SETTINGS=
+      - WEBHOOK_SECRET=
+      - WEBHOOK_URL=
+      - WEBHOOK_ENDPOINT=
+      - WEBHOOK_TOKEN=
+      - WEBHOOK_SIGNING_SECRET=
+      - WEBHOOK_SIGNATURE_KEY=
+      - WEBHOOK_VERIFICATION_TOKEN=
+      - WEBHOOK_AUTH_TOKEN=
+      - WEBHOOK_CLIENT_ID=
+      - WEBHOOK_CLIENT_SECRET=
+      - WEBHOOK_OAUTH_TOKEN=
+      - WEBHOOK_MASTER_KEY=
+      - WEBHOOK_LOG_LEVEL=
+      - WEBHOOK_SERVE_STATIC_FILES=
+      - WEBHOOK_LOG_TO_STDOUT=
+      - WEBHOOK_ENVIRONMENT_VARIABLES=
+      - WEBHOOK_CONFIG=
+      - WEBHOOK_SETTINGS=
+
+  - type: status
+    status:
+      - 200

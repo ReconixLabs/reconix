@@ -1,12 +1,13 @@
 package output
 
-import "io"
+import (
+	"encoding/json"
+	"fmt"
+)
 
-// JSONFormatter writes results as JSON to the provided writer.
-type JSONFormatter struct{}
+func PrintJSON(results []Result) {
 
-// Print marshals results to JSON and writes them to the writer.
-func (f JSONFormatter) Print(w io.Writer, results []Result) error {
-	// TODO: marshal results to JSON and write to w
-	return nil
+	data, _ := json.MarshalIndent(results, "", " ")
+
+	fmt.Println(string(data))
 }

@@ -1,14 +1,51 @@
 package templates
 
-import "io/fs"
+import (
+	"os"
+	"path/filepath"
 
-// Loader is responsible for loading template definitions from the filesystem.
-type Loader struct {
-	FS fs.FS
-}
+	"gopkg.in/yaml.v3"
+)
 
-// LoadAll loads all templates from the underlying filesystem.
-func (l *Loader) LoadAll() error {
-	// TODO: implement template discovery and loading
-	return nil
+func LoadTemplates(dir string) ([]Template, error) {
+
+	var templates []Template
+
+	err := filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
+
+		if err != nil {
+			return err
+		}
+
+		if info.IsDir() {
+			return nil
+		}
+
+		ext := filepath.Ext(path)
+
+		if ext != ".yaml" && ext != ".yml" {
+			return nil
+		}
+
+		// #nosec G122 -- ignoring TOCTOU as templates are loaded locally
+		data, err := os.ReadFile(filepath.Clean(path))
+
+		if err != nil {
+			return err
+		}
+
+		var t Template
+
+		err = yaml.Unmarshal(data, &t)
+
+		if err != nil {
+			return err
+		}
+
+		templates = append(templates, t)
+
+		return nil
+	})
+
+	return templates, err
 }

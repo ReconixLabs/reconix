@@ -5,16 +5,25 @@ import (
 	"time"
 )
 
-// Client wraps the standard http.Client with Reconix defaults.
-type Client struct {
-	HTTP *http.Client
+// Client is the shared HTTP client used across all scanner and template modules.
+// Its timeout can be changed at startup via SetTimeout.
+var Client = &http.Client{
+	Timeout: 10 * time.Second,
 }
 
-// New returns a Client with sane defaults for reconnaissance workloads.
-func New() *Client {
-	return &Client{
-		HTTP: &http.Client{
-			Timeout: 10 * time.Second,
-		},
+// SetTimeout updates the shared client's request timeout.
+func SetTimeout(seconds int) {
+	if seconds > 0 {
+		Client.Timeout = time.Duration(seconds) * time.Second
 	}
+}
+
+// Get is a convenience wrapper around Client.Get.
+func Get(url string) (*http.Response, error) {
+	return Client.Get(url)
+}
+
+// NewRequest creates an *http.Request ready to be sent via Client.Do.
+func NewRequest(method, url string) (*http.Request, error) {
+	return http.NewRequest(method, url, nil)
 }

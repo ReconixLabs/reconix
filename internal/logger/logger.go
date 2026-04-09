@@ -2,5 +2,10 @@ package logger
 
 import "log"
 
-// Logger is a thin wrapper around the standard logger.
-var Logger = log.Default()
+func Info(msg string) {
+	log.Println("[INFO]", msg)
+}
+
+func Error(msg string) {
+	log.Println("[ERROR]", msg)
+}
