@@ -1,22 +1,24 @@
 package scanner
 
 import (
-	"fmt"
 	"net/url"
 )
 
-func ExtractParams(rawURL string) {
+func ExtractParams(rawURL string) []Observation {
 
 	u, err := url.Parse(rawURL)
 	if err != nil {
-		return
+		return nil
 	}
 
 	query := u.Query()
+	observations := make([]Observation, 0, len(query))
 
 	for key := range query {
 
-		fmt.Println("[PARAM]", key)
+		Println("[PARAM]", key)
+		observations = append(observations, Observation{Type: "parameter", Evidence: map[string]any{"url": rawURL, "name": key}})
 
 	}
+	return observations
 }

@@ -2,120 +2,150 @@ package engine
 
 import (
 	"fmt"
+	"io"
 	"os"
+	"sync"
+	"time"
 
 	"reconix/internal/config"
 	"reconix/internal/scanner"
 	"reconix/internal/templates"
 )
 
+var diagnosticOutput io.Writer = os.Stdout
+
+func SetOutput(output io.Writer) {
+	diagnosticOutput = output
+	scanner.SetOutput(output)
+}
+
+func printDiagnostic(values ...any) { _, _ = fmt.Fprintln(diagnosticOutput, values...) }
+
 // Engine orchestrates all reconnaissance phases against a target.
 type Engine struct {
 	Config *config.Config
 }
 
-// NewEngine returns an Engine with default configuration.
-func NewEngine() *Engine {
-	return &Engine{Config: config.Default()}
-}
+func NewEngine() *Engine { return &Engine{Config: config.Default()} }
 
-// NewEngineWithConfig returns an Engine using the provided configuration.
-func NewEngineWithConfig(cfg *config.Config) *Engine {
-	return &Engine{Config: cfg}
-}
+func NewEngineWithConfig(cfg *config.Config) *Engine { return &Engine{Config: cfg} }
 
-// Run executes all recon phases sequentially.
+// Run preserves the original CLI behavior and discards collected observations.
 func (e *Engine) Run(target Target) error {
+	_, err := e.RunResult(target)
+	return err
+}
 
+// RunResult executes all phases and returns the same discoveries emitted by the CLI.
+func (e *Engine) RunResult(target Target) (ScanResult, error) {
+	started := time.Now().UTC()
+	result := ScanResult{
+		SchemaVersion: "1.0",
+		Scan:          ScanMetadata{Target: target.Input, StartedAt: started},
+		Results: map[string][]scanner.Observation{
+			"dns": {}, "whois": {}, "subdomains": {}, "port": {}, "http": {},
+			"crawl": {}, "parameters": {}, "javascript": {}, "fuzzing": {},
+			"templates": {}, "ssl": {}, "cloud": {},
+		},
+	}
 	threads := e.Config.Threads
 
-	// ── Phase 1: Passive recon (DNS, WHOIS, subdomain brute-force) ─────────
-	fmt.Println("[*] Phase 1: Passive recon")
-
+	printDiagnostic("[*] Phase 1: Passive recon")
+	var dns, whois, subdomains []scanner.Observation
 	RunWorkers([]func(){
-		func() { scanner.RunDNS(target.Domain) },
-		func() { scanner.RunWhois(target.Domain) },
-		func() { scanner.RunSubdomain(target.Domain) },
+		func() { dns = scanner.RunDNS(target.Domain) },
+		func() { whois = scanner.RunWhois(target.Domain) },
+		func() { subdomains = scanner.RunSubdomain(target.Domain) },
 	}, threads)
+	result.Results["dns"] = dns
+	result.Results["whois"] = whois
+	result.Results["subdomains"] = subdomains
 
-	// ── Phase 2: Port scan ──────────────────────────────────────────────────
-	fmt.Println("[*] Phase 2: Port scan")
- 
+	printDiagnostic("[*] Phase 2: Port scan")
+	var ports []scanner.Observation
+	var portsMu sync.Mutex
 	var portJobs []func()
 	for _, p := range e.Config.Ports {
 		port := p
 		portJobs = append(portJobs, func() {
-			scanner.ScanPort(target.Domain, port)
+			observations := scanner.ScanPort(target.Domain, port)
+			portsMu.Lock()
+			ports = append(ports, observations...)
+			portsMu.Unlock()
 		})
 	}
 	RunWorkers(portJobs, threads)
+	result.Results["port"] = ports
 
-	// ── Phase 3: HTTP probe ─────────────────────────────────────────────────
-	fmt.Println("[*] Phase 3: HTTP probe")
-	scanner.Fetch(target.BaseURL) 
+	printDiagnostic("[*] Phase 3: HTTP probe")
+	result.Results["http"] = scanner.Fetch(target.BaseURL)
 
-	// ── Phase 4: Crawl ──────────────────────────────────────────────────────
-	fmt.Println("[*] Phase 4: Crawl")
-	links := scanner.Crawl(target.BaseURL)
-
-	// Extract params from all crawled URLs that carry a query string.
+	printDiagnostic("[*] Phase 4: Crawl")
+	links, crawl := scanner.Crawl(target.BaseURL)
+	result.Results["crawl"] = crawl
 	for _, link := range links {
 		if scanner.HasQueryParams(link) {
-			scanner.ExtractParams(link)
+			result.Results["parameters"] = append(result.Results["parameters"], scanner.ExtractParams(link)...)
 		}
 	}
 
-	// ── Phase 5: JS endpoint extraction ────────────────────────────────────
-	fmt.Println("[*] Phase 5: JS extraction")
-
+	printDiagnostic("[*] Phase 5: JS extraction")
+	var javascript []scanner.Observation
+	var javascriptMu sync.Mutex
 	var jsJobs []func()
 	for _, link := range links {
 		if scanner.IsJSURL(link) {
-			l := link
-			jsJobs = append(jsJobs, func() { scanner.ExtractJS(l) })
+			jsURL := link
+			jsJobs = append(jsJobs, func() {
+				observations := scanner.ExtractJS(jsURL)
+				javascriptMu.Lock()
+				javascript = append(javascript, observations...)
+				javascriptMu.Unlock()
+			})
 		}
 	}
 	RunWorkers(jsJobs, threads)
+	result.Results["javascript"] = javascript
 
-	// ── Phase 6: Path fuzzing ───────────────────────────────────────────────
-	fmt.Println("[*] Phase 6: Fuzz")
-
+	printDiagnostic("[*] Phase 6: Fuzz")
 	wordlistContent := ""
-	// If a custom wordlist file is configured, read it; otherwise the empty
-	// string signals RunFuzz to fall back to its embedded default.
 	if e.Config.FuzzWordlist != "" {
 		data, err := os.ReadFile(e.Config.FuzzWordlist)
 		if err == nil {
 			wordlistContent = string(data)
 		}
 	}
-	scanner.RunFuzz(target.BaseURL, wordlistContent)
+	result.Results["fuzzing"] = scanner.RunFuzz(target.BaseURL, wordlistContent)
 
-	// ── Phase 7: Template-based vulnerability checks ────────────────────────
-	fmt.Println("[*] Phase 7: Template scan")
-
+	printDiagnostic("[*] Phase 7: Template scan")
 	templatesList, err := templates.LoadTemplates(e.Config.TemplatesDir)
 	if err != nil {
-		// Non-fatal: log and continue if templates directory is missing/empty.
-		fmt.Println("[!] Templates:", err)
+		printDiagnostic("[!] Templates:", err)
 	} else {
+		var templateObservations []scanner.Observation
+		var templateMu sync.Mutex
 		var templateJobs []func()
-		for _, t := range templatesList {
-			tmpl := t
+		for _, template := range templatesList {
+			tmpl := template
 			templateJobs = append(templateJobs, func() {
-				templates.Execute(tmpl, target.BaseURL)
+				observations := templates.Execute(tmpl, target.BaseURL)
+				templateMu.Lock()
+				templateObservations = append(templateObservations, observations...)
+				templateMu.Unlock()
 			})
 		}
 		RunWorkers(templateJobs, threads)
+		result.Results["templates"] = templateObservations
 	}
 
-	// ── Phase 8: Infrastructure & Cloud ─────────────────────────────────────
-	fmt.Println("[*] Phase 8: Cloud & Infrastructure")
-
+	printDiagnostic("[*] Phase 8: Cloud & Infrastructure")
+	var ssl, cloud []scanner.Observation
 	RunWorkers([]func(){
-		func() { scanner.RunSSLEnum(target.Domain) },
-		func() { scanner.RunCloudEnum(target.Domain) },
+		func() { ssl = scanner.RunSSLEnum(target.Domain) },
+		func() { cloud = scanner.RunCloudEnum(target.Domain) },
 	}, threads)
-
-	return nil
+	result.Results["ssl"] = ssl
+	result.Results["cloud"] = cloud
+	result.Scan.CompletedAt = time.Now().UTC()
+	return result, nil
 }

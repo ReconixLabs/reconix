@@ -2,7 +2,6 @@ package scanner
 
 import (
 	_ "embed"
-	"fmt"
 	"net"
 	"strings"
 )
@@ -10,7 +9,8 @@ import (
 //go:embed data/subdomains.txt
 var defaultSubdomains string
 
-func RunSubdomain(domain string) {
+func RunSubdomain(domain string) []Observation {
+	var observations []Observation
 
 	lines := strings.Split(defaultSubdomains, "\n")
 
@@ -27,7 +27,9 @@ func RunSubdomain(domain string) {
 		_, err := net.LookupHost(host)
 
 		if err == nil {
-			fmt.Println("[SUBDOMAIN]", host)
+			Println("[SUBDOMAIN]", host)
+			observations = append(observations, Observation{Type: "subdomain", Evidence: map[string]any{"hostname": host}})
 		}
 	}
+	return observations
 }

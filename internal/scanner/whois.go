@@ -1,23 +1,23 @@
 package scanner
 
 import (
-	"fmt"
 	"strings"
 
 	"github.com/likexian/whois"
 )
 
-func RunWhois(domain string) {
+func RunWhois(domain string) []Observation {
+	var observations []Observation
 
 	result, err := whois.Whois(domain)
 	if err != nil {
-		fmt.Println("[WHOIS] error:", err)
-		return
+		Println("[WHOIS] error:", err)
+		return observations
 	}
 
 	lines := strings.Split(result, "\n")
 
-	fmt.Println("[WHOIS]")
+	Println("[WHOIS]")
 
 	for _, line := range lines {
 
@@ -27,9 +27,15 @@ func RunWhois(domain string) {
 			strings.Contains(line, "Registry Expiry Date:") ||
 			strings.Contains(line, "Name Server:") {
 
-			fmt.Println(strings.TrimSpace(line))
+			line = strings.TrimSpace(line)
+			Println(line)
+			parts := strings.SplitN(line, ":", 2)
+			if len(parts) == 2 {
+				observations = append(observations, Observation{Type: "whois", Evidence: map[string]any{"field": strings.TrimSpace(parts[0]), "value": strings.TrimSpace(parts[1])}})
+			}
 		}
 	}
 
-	fmt.Println()
+	Println()
+	return observations
 }

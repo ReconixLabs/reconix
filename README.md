@@ -41,6 +41,7 @@ reconix [flags] <target>
 | Flag | Default | Description |
 |---|---|---|
 | `-config` | `config/config.yaml` | Path to the YAML configuration file |
+| `-json` | `false` | Write one stable JSON result to stdout; diagnostics go to stderr |
 
 **Examples**
 
@@ -50,6 +51,9 @@ reconix example.com
 
 # Run with a custom config file
 reconix -config /etc/reconix/config.yaml example.com
+
+# Emit machine-readable output for Reconix Cloud
+reconix -config /etc/reconix/config.yaml -json example.com
 
 # Run against a full URL
 reconix https://staging.example.com

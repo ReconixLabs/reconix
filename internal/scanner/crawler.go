@@ -1,7 +1,6 @@
 package scanner
 
 import (
-	"fmt"
 	"net/url"
 
 	"reconix/internal/httpclient"
@@ -11,26 +10,27 @@ import (
 
 // Crawl fetches baseURL, extracts all links (a href, script src) on the same
 // host, resolves them to absolute URLs, and returns the de-duplicated list.
-func Crawl(baseURL string) []string {
+func Crawl(baseURL string) ([]string, []Observation) {
 
 	resp, err := httpclient.Get(baseURL)
 	if err != nil {
-		return nil
+		return nil, nil
 	}
 	defer resp.Body.Close()
 
 	doc, err := goquery.NewDocumentFromReader(resp.Body)
 	if err != nil {
-		return nil
+		return nil, nil
 	}
 
 	base, err := url.Parse(baseURL)
 	if err != nil {
-		return nil
+		return nil, nil
 	}
 
 	seen := make(map[string]bool)
 	var links []string
+	var observations []Observation
 
 	doc.Find("a[href], script[src]").Each(func(_ int, s *goquery.Selection) {
 
@@ -59,11 +59,12 @@ func Crawl(baseURL string) []string {
 		if !seen[link] {
 			seen[link] = true
 			links = append(links, link)
-			fmt.Println("[CRAWL]", link)
+			Println("[CRAWL]", link)
+			observations = append(observations, Observation{Type: "crawl", Evidence: map[string]any{"url": link}})
 		}
 	})
 
-	return links
+	return links, observations
 }
 
 // IsJSURL returns true when the URL path ends with ".js".

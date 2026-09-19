@@ -1,19 +1,21 @@
 package scanner
 
 import (
-	"fmt"
 	"net"
 )
 
-func RunDNS(domain string) {
+func RunDNS(domain string) []Observation {
+	var observations []Observation
 
 	ips, err := net.LookupHost(domain)
 
 	if err != nil {
-		return
+		return observations
 	}
 
 	for _, ip := range ips {
-		fmt.Println("[DNS]", ip)
+		Println("[DNS]", ip)
+		observations = append(observations, Observation{Type: "dns", Evidence: map[string]any{"domain": domain, "ip": ip}})
 	}
+	return observations
 }

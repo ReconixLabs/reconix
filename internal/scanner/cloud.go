@@ -23,11 +23,12 @@ var cloudPrefixes = []string{
 }
 
 // RunCloudEnum checks common cloud providers for exposed buckets related to the domain.
-func RunCloudEnum(domain string) {
+func RunCloudEnum(domain string) []Observation {
+	var observations []Observation
 	// Extract basic hostname (e.g., example.com -> example)
 	parts := strings.Split(domain, ".")
 	if len(parts) == 0 {
-		return
+		return observations
 	}
 	base := parts[0]
 
@@ -56,7 +57,8 @@ func RunCloudEnum(domain string) {
 			// 200 means public and accessible.
 			// GCP/Azure often return 404 for non-existent.
 			if resp.StatusCode != 404 {
-				fmt.Printf("[CLOUD BUCKET] %s (Status: %d)\n", url, resp.StatusCode)
+				Printf("[CLOUD BUCKET] %s (Status: %d)\n", url, resp.StatusCode)
+				observations = append(observations, Observation{Type: "cloud", Evidence: map[string]any{"url": url, "status": resp.StatusCode}})
 			}
 			// Close body to prevent connection leaks
 			if resp.Body != nil {
@@ -64,4 +66,5 @@ func RunCloudEnum(domain string) {
 			}
 		}
 	}
+	return observations
 }

@@ -1,17 +1,18 @@
 package templates
 
 import (
-	"fmt"
 	"io"
 	"regexp"
 	"strings"
 
 	"reconix/internal/httpclient"
+	"reconix/internal/scanner"
 )
 
 // Execute runs all requests defined in a template against baseURL and prints
 // any matches to stdout.
-func Execute(t Template, baseURL string) {
+func Execute(t Template, baseURL string) []scanner.Observation {
+	var observations []scanner.Observation
 
 	for _, req := range t.Requests {
 
@@ -32,20 +33,22 @@ func Execute(t Template, baseURL string) {
 			bodyBytes, err := io.ReadAll(resp.Body)
 			_ = resp.Body.Close()
 
-			if err != nil { 
+			if err != nil {
 				continue
 			}
 
 			body := string(bodyBytes)
 
-			matchTemplate(t, targetURL, resp.StatusCode, body)
+			if matchTemplate(t, targetURL, resp.StatusCode, body) {
+				observations = append(observations, scanner.Observation{Type: "template", Evidence: map[string]any{"id": t.ID, "name": t.Info.Name, "severity": t.Info.Severity, "url": targetURL}})
+			}
 		}
 	}
+	return observations
 }
 
 func buildURL(base string, path string) string {
 
-	
 	if strings.HasPrefix(path, "http://") || strings.HasPrefix(path, "https://") {
 		return path
 	}
@@ -53,7 +56,8 @@ func buildURL(base string, path string) string {
 	return strings.TrimRight(base, "/") + path
 }
 
-func matchTemplate(t Template, url string, status int, body string) {
+func matchTemplate(t Template, url string, status int, body string) bool {
+	matched := false
 
 	for _, m := range t.Matchers {
 
@@ -64,6 +68,7 @@ func matchTemplate(t Template, url string, status int, body string) {
 			for _, w := range m.Words {
 				if strings.Contains(body, w) {
 					printMatch(t, url)
+					matched = true
 				}
 			}
 
@@ -72,6 +77,7 @@ func matchTemplate(t Template, url string, status int, body string) {
 			for _, s := range m.Status {
 				if status == s {
 					printMatch(t, url)
+					matched = true
 				}
 			}
 
@@ -84,17 +90,19 @@ func matchTemplate(t Template, url string, status int, body string) {
 				}
 				if re.MatchString(body) {
 					printMatch(t, url)
+					matched = true
 				}
 			}
 		}
 	}
+	return matched
 }
 
 func printMatch(t Template, url string) {
-	fmt.Println("[MATCH]")
-	fmt.Println("  Template:", t.ID)
-	fmt.Println("  Name:    ", t.Info.Name)
-	fmt.Println("  Severity:", t.Info.Severity)
-	fmt.Println("  URL:     ", url)
-	fmt.Println()
+	scanner.Println("[MATCH]")
+	scanner.Println("  Template:", t.ID)
+	scanner.Println("  Name:    ", t.Info.Name)
+	scanner.Println("  Severity:", t.Info.Severity)
+	scanner.Println("  URL:     ", url)
+	scanner.Println()
 }
